@@ -1,0 +1,69 @@
+{
+  "benchmark": {
+    "dataset": "FLEURS Bangla, frozen subset",
+    "clips": 98,
+    "audio_seconds": 1396.38,
+    "excluded_over_30_seconds": 2,
+    "clip_ids_and_reference_order_verified": true,
+    "rtf_definition": "elapsed transcription seconds / audio seconds",
+    "wer_and_cer_units": "percent",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti"
+  },
+  "whistle": {
+    "checkpoint": "Whistle Bangla r64_e6",
+    "readout_training_clips": 128,
+    "readout_training_updates": 64,
+    "cactus_original": {"wer": 24.224519940915805, "cer": 10.22264960426067, "deletions": 102, "insertions": 57, "correct": 1596, "blanks": 0, "seconds": 52.44311860600001, "rtf": 0.03755648076168381},
+    "jax_initial": {
+      "baseline": {"wer": 33.28409650418513, "cer": 23.37450994896072, "deletions": 116, "insertions": 209, "correct": 1564, "blanks": 0, "wall_seconds": 47.187698152999985},
+      "readout": {"wer": 26.784835056622352, "cer": 14.350173829425254, "deletions": 56, "insertions": 128, "correct": 1615, "blanks": 0, "wall_seconds": 10.688594750999982},
+      "timing_note": "The baseline paid JAX compilation costs. Use fresh-process warmed measurements for RTF."
+    },
+    "jax_fresh_process": {
+      "baseline": {"wer": 32.890201870999505, "cer": 22.05784451512686, "deletions": 112, "insertions": 205, "correct": 1568, "blanks": 0, "warm_seconds": [8.545081201000002, 8.603164472999993], "median_rtf": 0.006140250388146493},
+      "readout": {"wer": 37.026095519448546, "cer": 24.239958576817813, "deletions": 107, "insertions": 275, "correct": 1554, "blanks": 0, "warm_seconds": [8.713657279000003, 8.635374963000004], "median_rtf": 0.006212145777653647}
+    }
+  },
+  "moonshine_dca_readout": {
+    "checkpoint": "Sanjidh090/moonshine-base-bn",
+    "revision": "a8d806f5a5e52bd2179f069378bfb32867183870",
+    "training_clips": 128,
+    "updates": 64,
+    "training_seconds": 11.063018399989232,
+    "baseline": {"wer": 31.117676021664202, "cer": 11.650269990383904, "blanks": 0, "capped": 0, "warm_seconds": [72.6157702000346, 70.48036639997736], "median_rtf": 0.051238250547849445},
+    "readout": {"wer": 35.35204332840965, "cer": 13.972926991641394, "blanks": 0, "capped": 0, "warm_seconds": [73.47744049999164, 71.45551709999563], "median_rtf": 0.05189595869318786}
+  },
+  "moonshine_bangla_lora": {
+    "rank": 16,
+    "alpha": 32,
+    "target_projections": ["query", "value"],
+    "baseline": {"wer": 31.117676021664206, "cer": 11.650269990383904, "blanks": 0, "seconds": 70.64073739998275, "rtf": 0.050588476918877946},
+    "step_256": {
+      "training_clips": 2048,
+      "training_hours": 3.2931738888888904,
+      "wer": 29.246676514032497,
+      "cer": 9.46075893187366,
+      "blanks": 0,
+      "timing_rtf_by_session": {"initial": 0.058560677322806495, "short_continuation": 0.057967216731859825, "full_continuation": 0.06155508665263141},
+      "full_continuation_session_seconds": 85.95429190000141,
+      "wer_difference_vs_original_bootstrap_95_percent_points": [-3.49, -0.19],
+      "cer_difference_vs_original_bootstrap_95_percent_points": [-3.15, -1.26]
+    },
+    "step_1280": {"start_step": 256, "additional_training_clips": 8192, "additional_training_hours": 13.076200055555562, "wer": 29.739044805514524, "cer": 10.045121680597678, "blanks": 0, "seconds": 86.25271440000506, "rtf": 0.06176879817815},
+    "step_160273": {
+      "start_step": 256,
+      "additional_updates": 160017,
+      "manifest_rows": 1325152,
+      "language_or_script_exclusions": 839,
+      "repeated_source_paths": 44180,
+      "scheduled_distinct_paths": 1280133,
+      "scheduled_hours": 2423.7379446944446,
+      "recorded_audio_skips": 1,
+      "wer": 27.277203348104383,
+      "cer": 9.482949922331533,
+      "blanks": 0,
+      "seconds": 84.37964819999615,
+      "rtf": 0.06042742534266904
+    }
+  }
+}
