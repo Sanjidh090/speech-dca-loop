@@ -1,5 +1,27 @@
 # Improving Speech Recognition with Deep Cross-Layer Attention and Encoder Looping
 
+## My Bangla experiments
+
+I forked this repo because I wanted to see how much of the win came from DCA and looping, and whether I could get a similar gain on the Bangla models I already had. Table IV was what made me look closer. On Whisper Turbo's standard tests, WER went from 8.25% to 5.66% with LoRA, then to 5.59% with one-pass DCA. Conditional looping was also 5.59% at the reported precision. On the noisy 5 dB test, DCA took LoRA's 13.64% down to 12.57%. [Paper, Table IV](https://arxiv.org/pdf/2612.39586#page=7)
+
+I started small. I trained two gates to feed early acoustic features and their frame-to-frame changes back into the encoder output. I tried this on my fine-tuned Whistle Bangla model and [Moonshine Base BN](https://huggingface.co/Sanjidh090/moonshine-base-bn). This was a single-pass readout inspired by DCA. The paper's implementation learns projection-level changes and can repeat encoder blocks. My test kept the existing models frozen.
+
+Whistle looked better on the first JAX run, then the gain reversed when I loaded the same saved readout in a fresh process. On Moonshine, the readout raised WER from 31.12% to 35.35%. I kept both outcomes because the repeat changed what I could conclude from the first score.
+
+I then ran LoRA, which did most of the work in the paper's standard tests. I trained Moonshine on Bangla only, first on 3.29 hours and then for one pass over the full eligible corpus. I evaluated all three checkpoints on the same 98 Bangla FLEURS clips using the same decoder settings.
+
+| Moonshine Base BN | WER ↓ | CER ↓ | RTF ↓ |
+|---|---:|---:|---:|
+| Original release | 31.12% | 11.65% | 0.05059 |
+| Bangla LoRA, step 256 | 29.25% | **9.46%** | 0.06156 |
+| Full-corpus Bangla LoRA, step 160,273 | **27.28%** | 9.48% | 0.06043 |
+
+The full pass gave me the lowest WER. CER was nearly flat after step 256. I still want to know whether the paper's full DCA method would add anything over a matched Bangla LoRA run, especially on noisy audio.
+
+[Experiment details](experiments/bangla/README.md) · [Saved aggregate results](experiments/bangla/results.json) · [Experiment scripts](experiments/bangla/code)
+
+## Upstream project
+
 Deep Cross-Layer Attention (DCA) lets later encoder blocks use speech features from earlier blocks. Looping repeats part of the network when the first pass is uncertain. This repository contains the model implementations, evaluation code and measurements behind the paper.
 
 **Licensing:** [Apache 2.0](LICENSE) covers the project code, not the weights or data. See [all eight base-model licenses and credits](NOTICE.md#base-models) before using a model. The private adapted checkpoints are not cleared for commercial use by this repository.
